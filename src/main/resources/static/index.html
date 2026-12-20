@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Gaura Real Estate | CRM</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brandmark">G</div>
+            <div><b>GAURA</b><small>REAL ESTATE CRM</small></div>
+        </div>
+        <nav>
+            <button class="nav active" data-view="dashboard">▦ Dashboard</button>
+            <button class="nav" data-view="properties">⌂ Properties</button>
+            <button class="nav" data-view="enquiries">♙ Enquiries & Clients</button>
+            <button class="nav" data-view="followups">◷ Follow-ups</button>
+        </nav>
+        <div class="side-bottom"><span class="avatar">GR</span>
+            <div><b>Gaura Team</b><small>CRM Workspace</small></div>
+        </div>
+    </aside>
+    <main class="main">
+        <header>
+            <div><p class="eyebrow">GAURA REAL ESTATE</p>
+                <h1 id="pageTitle">Good afternoon 👋</h1>
+                <p class="muted">Your daily property and client activity at a glance.</p></div>
+            <button class="primary" id="topAdd">＋ Add Enquiry</button>
+        </header>
+        <section class="view" id="dashboard">
+            <div class="hero">
+                <div><span class="hero-tag">PROPERTY MANAGEMENT · CLIENT RELATIONSHIP</span>
+                    <h2>Find the right place.<br><em>Build the right relationship.</em></h2>
+                    <p>Keep properties, calls, visits and follow-ups moving in one workspace.</p>
+                    <button class="light-btn" data-jump="properties">Explore properties →</button>
+                </div>
+            </div>
+            <div class="stats">
+                <article><span>Total Properties</span><strong id="statProperties">0</strong><small>In your
+                    portfolio</small></article>
+                <article><span>Total Enquiries</span><strong id="statEnquiries">0</strong><small>Clients tracked</small>
+                </article>
+                <article><span>New Enquiries</span><strong id="statNew">0</strong><small>Awaiting first action</small>
+                </article>
+                <article><span>Visits / Ready</span><strong id="statVisits">0</strong><small>Potential property
+                    visits</small></article>
+            </div>
+            <div class="two-col">
+                <section class="panel">
+                    <div class="panel-head">
+                        <div><h3>Recent enquiries</h3>
+                            <p>Latest clients added to your CRM</p></div>
+                        <button class="text-btn" data-jump="enquiries">View all →</button>
+                    </div>
+                    <div class="table-wrap" id="recentEnquiries"></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head">
+                        <div><h3>Follow-ups due</h3>
+                            <p>Keep your next client touchpoint on track</p></div>
+                        <button class="text-btn" data-jump="followups">View all →</button>
+                    </div>
+                    <div id="dueList"></div>
+                </section>
+            </div>
+        </section>
+        <section class="view hidden" id="properties">
+            <div class="section-head">
+                <div><h2>Property portfolio</h2>
+                    <p>Manage listings, rent, furnishing and media links.</p></div>
+                <button class="primary" id="addProperty">＋ Add Property</button>
+            </div>
+            <div class="filters"><input id="propertySearch" placeholder="Search property, location or BHK…"><select
+                    id="propertyType">
+                <option value="">All property types</option>
+                <option>Flat / Apartment</option>
+                <option>House / Bungalow</option>
+                <option>Hotel</option>
+                <option>Commercial</option>
+            </select></div>
+            <div class="property-grid" id="propertyGrid"></div>
+        </section>
+        <section class="view hidden" id="enquiries">
+            <div class="section-head">
+                <div><h2>Enquiries & clients</h2>
+                    <p>Track each lead from first call to deal closure.</p></div>
+                <button class="primary" id="addEnquiry">＋ Add Enquiry</button>
+            </div>
+            <div class="filters"><input id="enquirySearch" placeholder="Search client or phone…"><select
+                    id="statusFilter">
+                <option value="">All statuses</option>
+                <option>New Enquiry</option>
+                <option>Call Pending</option>
+                <option>Contacted</option>
+                <option>Follow-up Required</option>
+                <option>Property Shared</option>
+                <option>Ready for Visit</option>
+                <option>Visit Scheduled</option>
+                <option>Property Visited</option>
+                <option>Negotiation</option>
+                <option>Deal Closed</option>
+                <option>Lost / Not Interested</option>
+            </select></div>
+            <div class="panel">
+                <div class="table-wrap" id="enquiryTable"></div>
+            </div>
+        </section>
+        <section class="view hidden" id="followups">
+            <div class="section-head">
+                <div><h2>Follow-up desk</h2>
+                    <p>Today's and overdue client reminders.</p></div>
+                <button class="primary" id="addFollowup">＋ Add Enquiry</button>
+            </div>
+            <div class="panel">
+                <div class="table-wrap" id="followupTable"></div>
+            </div>
+        </section>
+    </main>
+</div>
+<dialog id="propertyDialog">
+    <form class="modal-form" id="propertyForm">
+        <div class="modal-head">
+            <div><h2>Add property</h2>
+                <p>Enter the listing details below.</p></div>
+            <button class="close" data-close type="button">×</button>
+        </div>
+        <input id="propertyId" type="hidden"><label>Property title<input id="pTitle" placeholder="e.g. Premium 2BHK in Nipania"
+                                                                         required></label>
+        <div class="form-row"><label>Type<select id="pType">
+            <option>Flat / Apartment</option>
+            <option>House / Bungalow</option>
+            <option>Hotel</option>
+            <option>Commercial</option>
+        </select></label><label>Furnishing<select id="pFurnishing">
+            <option>Fully Furnished</option>
+            <option>Semi Furnished</option>
+            <option>Unfurnished</option>
+        </select></label></div>
+        <div class="form-row"><label>Location<input id="pLocation" placeholder="Area, Indore" required></label><label>BHK<input
+                id="pBhk" placeholder="2 BHK / Hotel"></label></div>
+        <div class="form-row"><label>Size (sq. ft.)<input id="pSize" type="number"></label><label>Monthly rent (₹)<input
+                id="pRent" type="number"></label></div>
+        <div class="form-row"><label>Availability<select id="pAvailability">
+            <option>Available</option>
+            <option>Booked</option>
+            <option>Rented</option>
+            <option>Inactive</option>
+        </select></label><label>Owner phone<input id="pOwnerPhone"></label></div>
+        <label>Owner name<input id="pOwner"></label><label>Photo/video URLs <small>(paste Cloudinary or media links,
+        separated by commas)</small><input id="pMedia" placeholder="https://…"></label><label>Description<textarea
+            id="pDescription" rows="3"></textarea></label>
+        <button class="primary full" type="submit">Save property</button>
+    </form>
+</dialog>
+<dialog id="enquiryDialog">
+    <form class="modal-form" id="enquiryForm">
+        <div class="modal-head">
+            <div><h2>Add client enquiry</h2>
+                <p>Capture the requirement and next action.</p></div>
+            <button class="close" data-close type="button">×</button>
+        </div>
+        <input id="enquiryId" type="hidden">
+        <div class="form-row"><label>Client name<input id="eName" required></label><label>Phone number<input id="ePhone"
+                                                                                                             required
+                                                                                                             type="tel"></label>
+        </div>
+        <div class="form-row"><label>Requirement<input id="eRequirement"
+                                                       placeholder="2BHK / hotel / plot"></label><label>Preferred
+            location<input id="eLocation" placeholder="Nipania, Vijay Nagar…"></label></div>
+        <div class="form-row"><label>Budget<input id="eBudget"
+                                                  placeholder="₹25,000–35,000"></label><label>Furnishing<select
+                id="eFurnishing">
+            <option>Any</option>
+            <option>Fully Furnished</option>
+            <option>Semi Furnished</option>
+            <option>Unfurnished</option>
+        </select></label></div>
+        <div class="form-row"><label>Status<select id="eStatus">
+            <option>New Enquiry</option>
+            <option>Call Pending</option>
+            <option>Contacted</option>
+            <option>Follow-up Required</option>
+            <option>Property Shared</option>
+            <option>Ready for Visit</option>
+            <option>Visit Scheduled</option>
+            <option>Property Visited</option>
+            <option>Negotiation</option>
+            <option>Deal Closed</option>
+            <option>Lost / Not Interested</option>
+        </select></label><label>Source<select id="eSource">
+            <option>Phone Call</option>
+            <option>Website</option>
+            <option>WhatsApp</option>
+            <option>Referral</option>
+            <option>99acres</option>
+            <option>MagicBricks</option>
+            <option>Other</option>
+        </select></label></div>
+        <div class="form-row"><label>Follow-up date<input id="eFollowup" type="date"></label><label>Visit date<input
+                id="eVisit" type="date"></label></div>
+        <label>Assigned agent<input id="eAgent" placeholder="Agent name"></label><label>Call notes / remarks<textarea
+            id="eNotes" placeholder="Call summary, preferences, next steps…" rows="3"></textarea></label>
+        <button class="primary full" type="submit">Save enquiry</button>
+    </form>
+</dialog>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
